@@ -25,6 +25,8 @@ if(currency&&monthly&&months&&honeycomb){
  currency.addEventListener('change',()=>{const [min,max,step,value]=configs[currency.value];monthly.min=min;monthly.max=max;monthly.step=step;monthly.value=value;calculate()});monthly.addEventListener('input',calculate);months.addEventListener('input',calculate);calculate();
 }
 function choose(selector,button){$$(selector).forEach(el=>{const active=el===button;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))})}
+const spend={essentials:['Essentials','$780','78%','Groceries, utilities and household costs.'],lifestyle:['Lifestyle','$480','48%','Dining, entertainment and personal purchases.'],transport:['Transport','$230','23%','Fuel, transport and everyday travel.']};
+$$('[data-spend]').forEach(btn=>btn.addEventListener('click',()=>{choose('[data-spend]',btn);let [name,amount,percent,desc]=spend[btn.dataset.spend];$('#spendLabel').textContent=name;$('#spendAmount').textContent=amount;$('#spendMeter').style.width=percent;$('#spendDescription').textContent=desc}));
 if($('#year'))$('#year').textContent=new Date().getFullYear();
 
 const trustMarquee=$('#trustMarquee');
