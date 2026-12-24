@@ -251,6 +251,13 @@ html{scroll-padding-top:90px}
 .demo-bars>div>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .demo-bars i,.meter{display:block;background:#454440;border:1px solid #4b4841;height:9px;border-radius:10px;overflow:hidden}
 .demo-bars i b,.meter>span{display:block;height:100%;background:linear-gradient(90deg,#d59a44,#f1c677);border-radius:10px;transition:width .42s ease}
+.ledger{display:grid}
+.ledger>div{display:grid;grid-template-columns:33px 1fr auto;gap:9px;align-items:center;border-top:1px solid #353533;padding:9px 0}
+.ledger>div>span:nth-child(2){display:flex;flex-direction:column}
+.ledger b{font-size:12px;font-weight:600}.ledger small{font-size:11px;color:#9a9995}
+.ledger strong{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.ledger-icon{width:29px;height:29px;background:#30302e;border:1px solid #4a4945;border-radius:8px;display:grid;place-items:center;color:#d3ba91}
+.positive{color:#efca89}
 .grain-panel{background:var(--texture),linear-gradient(140deg,#2e2e2d,#232323 85%);background-size:var(--texture-size),auto;border:1px solid #3c3c3c;border-radius:17px;box-shadow:inset 0 1px 0 #ffffff08}
 .feature-section{padding:70px 0 55px}
 .feature-section .section-heading h2,.split-copy h2,.contact-grid h2{font-size:clamp(32px,3.7vw,49px);line-height:1.12;letter-spacing:-.045em;font-weight:620;margin:0 0 15px}

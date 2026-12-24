@@ -27,6 +27,8 @@ if(currency&&monthly&&months&&honeycomb){
 function choose(selector,button){$$(selector).forEach(el=>{const active=el===button;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))})}
 const spend={essentials:['Essentials','$780','78%','Groceries, utilities and household costs.'],lifestyle:['Lifestyle','$480','48%','Dining, entertainment and personal purchases.'],transport:['Transport','$230','23%','Fuel, transport and everyday travel.']};
 $$('[data-spend]').forEach(btn=>btn.addEventListener('click',()=>{choose('[data-spend]',btn);let [name,amount,percent,desc]=spend[btn.dataset.spend];$('#spendLabel').textContent=name;$('#spendAmount').textContent=amount;$('#spendMeter').style.width=percent;$('#spendDescription').textContent=desc}));
+const flows={month:['$12,600','$7,440','$5,160','59%'],quarter:['$38,400','$22,700','$15,700','59%'],year:['$158,500','$94,000','$64,500','59.3%']};
+$$('[data-period]').forEach(btn=>btn.addEventListener('click',()=>{choose('[data-period]',btn);const [incoming,outgoing,net,percent]=flows[btn.dataset.period];$('#businessIn').textContent=incoming;$('#businessOut').textContent=outgoing;$('#businessNet').textContent=net;$('#businessMeter').style.width=percent}));
 if($('#year'))$('#year').textContent=new Date().getFullYear();
 
 const trustMarquee=$('#trustMarquee');
