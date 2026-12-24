@@ -297,6 +297,28 @@ html{scroll-padding-top:90px}
 .goal-row small{color:#aaa7a0;font-size:11px}
 .goal-row .meter{height:7px;margin-top:7px}
 .goal-row>strong{font-size:13px;color:#edc77c;text-align:right}
+.card-view{position:relative;isolation:isolate;border:1px solid #464643;background:radial-gradient(ellipse at center,#434340,#222 63%);border-radius:20px;width:min(100%,530px);min-height:350px;display:grid;place-items:center;overflow:hidden;padding-bottom:50px}
+.card-view .mock-card{width:min(66%,340px)}
+.card-view .front-card{padding:5% 5% 3%;transform:rotate(-7deg) translate(-10px,-13px)}
+.card-view .back-card{transform:rotate(10deg) translate(20px,9px)}
+.card-view .front-card.virtual{background:linear-gradient(132deg,#d6aa63,#b7853e 47%,#725120);color:#211709;border-color:#f3d898}
+.card-view .front-card.virtual .card-bottom,.card-view .front-card.virtual .card-tap,.card-view .front-card.virtual small{color:#352510}
+.card-view .front-card.virtual .card-brand .brand-icon:before,.card-view .front-card.virtual .card-brand .brand-icon i:after{background:#765527}
+.card-variant{position:absolute;bottom:20px;display:flex;gap:7px}
+.control-head{display:flex;justify-content:space-between;align-items:center;gap:13px;border-bottom:1px solid #454541;padding-bottom:14px;font-weight:600}
+.status-pill{color:#edca8e;border:1px solid #725f43;background:#40382a;font-size:12px;padding:5px 9px;border-radius:6px}
+.status-pill.frozen{color:#d3d3d2;background:#383838;border-color:#555}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid #44433f;cursor:pointer;position:relative}
+.toggle-row:last-child{border:0;padding-bottom:0}
+.toggle-row b,.toggle-row small{display:block}
+.toggle-row b{font-size:15px;color:#e7e5df}
+.toggle-row small{font-size:12px;color:#a9a7a2;line-height:1.4;margin-top:4px}
+.toggle-row input{position:absolute;right:0;opacity:0;width:48px;height:25px}
+.switch{width:45px;height:25px;background:#50504c;border-radius:25px;border:1px solid #62615d;position:relative;flex:none;transition:background .2s}
+.switch:before{content:"";width:17px;height:17px;position:absolute;top:3px;left:4px;background:#d5d4cf;border-radius:50%;transition:transform .2s}
+.toggle-row input:checked+.switch{background:#dca94e;border-color:#e0b66e}
+.toggle-row input:checked+.switch:before{transform:translateX(18px);background:#282116}
+.toggle-row input:focus-visible+.switch{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:1100px){
   .desktop-nav,.login,.nav-cta{display:none!important}
   .menu-btn{display:flex}
@@ -344,6 +366,10 @@ html{scroll-padding-top:90px}
   .goal-row{grid-template-columns:36px 1fr 32px;gap:9px;padding:12px 9px}
   .goal-icon{width:33px;height:33px}
   .goal-row b{font-size:13px}
+  .card-view{min-height:260px;border-radius:13px}
+  .card-view .front-card{padding:5% 4% 2%}
+  .card-view .card-variant{bottom:13px}
+  .card-view .mock-card{width:66%}
   .closing-copy{margin:-12px auto 20px;font-size:15px}
 }
 

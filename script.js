@@ -29,6 +29,8 @@ const spend={essentials:['Essentials','$780','78%','Groceries, utilities and hou
 $$('[data-spend]').forEach(btn=>btn.addEventListener('click',()=>{choose('[data-spend]',btn);let [name,amount,percent,desc]=spend[btn.dataset.spend];$('#spendLabel').textContent=name;$('#spendAmount').textContent=amount;$('#spendMeter').style.width=percent;$('#spendDescription').textContent=desc}));
 const flows={month:['$12,600','$7,440','$5,160','59%'],quarter:['$38,400','$22,700','$15,700','59%'],year:['$158,500','$94,000','$64,500','59.3%']};
 $$('[data-period]').forEach(btn=>btn.addEventListener('click',()=>{choose('[data-period]',btn);const [incoming,outgoing,net,percent]=flows[btn.dataset.period];$('#businessIn').textContent=incoming;$('#businessOut').textContent=outgoing;$('#businessNet').textContent=net;$('#businessMeter').style.width=percent}));
+$$('[data-card-type]').forEach(btn=>btn.addEventListener('click',()=>{choose('[data-card-type]',btn);let isVirtual=btn.dataset.cardType==='virtual';$('#interactiveCard').classList.toggle('virtual',isVirtual);$('#cardTypeLabel').textContent=isVirtual?'VIRTUAL CONCEPT CARD':'PHYSICAL CONCEPT CARD'}));
+if($('#freezeCard'))$('#freezeCard').addEventListener('change',e=>{const frozen=e.target.checked;$('#cardStatus').textContent=frozen?'Frozen preview':'Active preview';$('#cardStatus').classList.toggle('frozen',frozen)});
 if($('#year'))$('#year').textContent=new Date().getFullYear();
 
 const trustMarquee=$('#trustMarquee');
