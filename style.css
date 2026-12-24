@@ -322,6 +322,31 @@ html{scroll-padding-top:90px}
 .about-art{width:100%;min-height:390px;background:#252526 url('hive-hero.png') 87% center/cover no-repeat;border-radius:17px;border:1px solid #454543}
 .about-page .page-split{margin-top:14px;margin-bottom:0}
 .about-page .feature-section{padding-top:55px}
+.page-title{padding:34px 0 26px}
+.page-title .breadcrumb{margin-bottom:31px}
+.page-title h1{font-size:clamp(44px,6.7vw,85px)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.13fr;gap:13px;margin-bottom:70px;align-items:start}
+.contact-options,.contact-form{padding:clamp(24px,3.8vw,45px)}
+.contact-grid h2{font-size:clamp(28px,3vw,39px)}
+.contact-topic-list{display:grid;gap:9px;margin:25px 0 14px}
+.contact-topic{display:flex;gap:13px;align-items:center;text-align:left;background:#252525;color:#eeece7;border:1px solid #42423f;border-radius:10px;padding:12px;transition:border-color .2s,background .2s}
+.contact-topic:hover,.contact-topic.selected{background:#353127;border-color:#b59156}
+.contact-topic>span:nth-child(2){flex:1}
+.contact-topic b,.contact-topic small{display:block}
+.contact-topic b{font-size:15px;line-height:1.4;font-weight:620}
+.contact-topic small{font-size:12px;color:#b3b1ad;line-height:1.4;margin-top:3px}
+.contact-topic .feature-icon{width:39px;height:39px;font-size:20px}
+.contact-topic>span:last-child{color:#deb77a;font-size:21px}
+.contact-form form,.auth-panel form{margin-top:23px}
+.contact-form label,.account-choices legend{display:block;font-size:14px;font-weight:600;color:#e1dfda;margin:16px 0 7px}
+.contact-form select,.contact-form textarea,.draft-result textarea{width:100%;background:#1e1e1e;border:1px solid #484743;color:#f1efeb;border-radius:8px;padding:13px 14px;font:inherit;line-height:1.5}
+.contact-form textarea,.draft-result textarea{resize:vertical}
+.contact-form textarea:focus-visible,.draft-result textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.form-help{display:block;font-size:12px!important;line-height:1.5!important;color:#aaa8a4!important;margin:10px 0 15px!important}
+.draft-result{margin-top:18px;padding-top:18px;border-top:1px solid #45433e}
+.draft-result[hidden]{display:none!important}
+.draft-result textarea{font-size:14px;margin:12px 0}
+.form-status{font-size:14px!important;color:#edc884!important;margin:0 0 10px!important}
 @media(max-width:1100px){
   .desktop-nav,.login,.nav-cta{display:none!important}
   .menu-btn{display:flex}
@@ -342,6 +367,7 @@ html{scroll-padding-top:90px}
   .feature-card{min-height:190px;padding:22px}
   .page-split{grid-template-columns:1fr;margin-bottom:50px}
   .inner-page .savings{margin-top:12px}
+  .contact-grid{grid-template-columns:1fr;margin-bottom:50px}
   .about-art{min-height:325px;background-position:80% center}
 }
 @media(max-width:580px){
@@ -375,6 +401,13 @@ html{scroll-padding-top:90px}
   .card-view .card-variant{bottom:13px}
   .card-view .mock-card{width:66%}
   .about-art{min-height:255px;border-radius:13px}
+  .page-title{padding:22px 7px 19px}
+  .page-title .breadcrumb{margin-bottom:20px}
+  .contact-options,.contact-form{padding:22px}
+  .contact-grid{margin-bottom:42px}
+  .contact-topic{padding:9px;gap:9px}
+  .contact-topic .feature-icon{width:35px;height:35px}
+  .contact-topic small{font-size:11px}
   .closing-copy{margin:-12px auto 20px;font-size:15px}
 }
 

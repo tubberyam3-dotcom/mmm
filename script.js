@@ -31,6 +31,15 @@ const flows={month:['$12,600','$7,440','$5,160','59%'],quarter:['$38,400','$22,7
 $$('[data-period]').forEach(btn=>btn.addEventListener('click',()=>{choose('[data-period]',btn);const [incoming,outgoing,net,percent]=flows[btn.dataset.period];$('#businessIn').textContent=incoming;$('#businessOut').textContent=outgoing;$('#businessNet').textContent=net;$('#businessMeter').style.width=percent}));
 $$('[data-card-type]').forEach(btn=>btn.addEventListener('click',()=>{choose('[data-card-type]',btn);let isVirtual=btn.dataset.cardType==='virtual';$('#interactiveCard').classList.toggle('virtual',isVirtual);$('#cardTypeLabel').textContent=isVirtual?'VIRTUAL CONCEPT CARD':'PHYSICAL CONCEPT CARD'}));
 if($('#freezeCard'))$('#freezeCard').addEventListener('change',e=>{const frozen=e.target.checked;$('#cardStatus').textContent=frozen?'Frozen preview':'Active preview';$('#cardStatus').classList.toggle('frozen',frozen)});
+const contactForm=$('#contactForm');
+if(contactForm){
+ const topic=$('#contactTopic'),message=$('#contactMessage'),draft=$('#contactDraft');
+ function setTopic(val){topic.value=val;$$('[data-topic]').forEach(btn=>btn.classList.toggle('selected',btn.dataset.topic===val))}
+ $$('[data-topic]').forEach(btn=>btn.addEventListener('click',()=>{setTopic(btn.dataset.topic);message.focus()}));
+ topic.addEventListener('change',()=>setTopic(topic.value));
+ contactForm.addEventListener('submit',e=>{e.preventDefault();if(!contactForm.reportValidity())return;draft.value='Subject: VortaHive — '+topic.value+'\n\n'+message.value.trim();$('#contactResult').hidden=false;$('#copyStatus').textContent='';draft.focus()});
+ $('#copyDraft').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(draft.value);$('#copyStatus').textContent='Draft copied to clipboard.'}catch{draft.focus();draft.select();$('#copyStatus').textContent='Select and copy the draft manually.'}})
+}
 if($('#year'))$('#year').textContent=new Date().getFullYear();
 
 const trustMarquee=$('#trustMarquee');
