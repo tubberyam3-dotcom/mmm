@@ -347,6 +347,31 @@ html{scroll-padding-top:90px}
 .draft-result[hidden]{display:none!important}
 .draft-result textarea{font-size:14px;margin:12px 0}
 .form-status{font-size:14px!important;color:#edc884!important;margin:0 0 10px!important}
+.auth-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:13px;align-items:stretch;padding:15px 0 45px;min-height:min(800px,calc(100svh - 76px))}
+.auth-art{background:#171718 url('hive-hero.png') 78% center/cover no-repeat;position:relative;overflow:hidden;min-height:570px;display:flex;align-items:flex-end;isolation:isolate;padding:clamp(26px,4.2vw,58px)}
+.auth-art:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#171718 1%,#171718dd 25%,#17171830 70%,transparent 100%)}
+.auth-art h1{font-size:clamp(40px,5.2vw,72px);max-width:590px}
+.auth-art p{margin-bottom:0}
+.auth-panel{padding:clamp(27px,4.2vw,58px);display:flex;flex-direction:column;justify-content:center}
+.auth-panel h2{font-size:clamp(35px,4vw,53px);font-weight:620;letter-spacing:-.05em;line-height:1.05;margin:28px 0 13px}
+.auth-panel>p,.auth-panel .draft-result>p{font-size:16px;line-height:1.65;color:#bcb9b2;margin:0 0 16px}
+.back-link,.auth-foot{font-size:13px;color:#b4b2ae}
+.auth-foot{margin-top:25px;line-height:1.6}
+.auth-foot a{font-weight:650;color:var(--gold)}
+.notice-panel{background:#302c24;border:1px solid #665234;border-radius:10px;margin:18px 0;padding:15px;font-size:14px;line-height:1.6;color:#ead0a2}
+.notice-panel p{margin:5px 0 0;font-size:14px;color:#d0c0a6}
+.auth-panel .balance-card{margin:10px 0 12px}
+.auth-panel .balance-card .demo-label{color:#695232}
+.account-choices{border:0;padding:0;margin:0 0 18px}
+.account-choices legend{margin-top:0}
+.account-choice{position:relative;display:flex;align-items:center;gap:12px;border:1px solid #484743;background:#272725;border-radius:10px;padding:13px;margin-top:9px;cursor:pointer}
+.account-choice:has(input:checked){background:#353023;border-color:#c8a062}
+.account-choice input{accent-color:#e6af5d;flex:none}
+.account-choice b,.account-choice small{display:block}
+.account-choice b{font-size:15px;font-weight:650}
+.account-choice small{font-size:12px;line-height:1.4;margin-top:3px;color:#b9b6af}
+.account-choice .feature-icon{width:35px;height:35px;font-size:19px}
+.draft-result h3{font-size:24px;line-height:1.2;letter-spacing:-.5px;margin:0 0 8px}
 @media(max-width:1100px){
   .desktop-nav,.login,.nav-cta{display:none!important}
   .menu-btn{display:flex}
@@ -354,6 +379,8 @@ html{scroll-padding-top:90px}
   .page-hero-inner{gap:28px;min-height:405px}
   .page-hero h1{font-size:clamp(43px,5.7vw,65px)}
   .demo-window,.goal-board{padding:17px}
+  .auth-panel{padding:30px}
+  .auth-art{min-height:550px}
 }
 @media(max-width:850px){
   .page-hero{padding:24px;margin-top:10px}
@@ -368,6 +395,9 @@ html{scroll-padding-top:90px}
   .page-split{grid-template-columns:1fr;margin-bottom:50px}
   .inner-page .savings{margin-top:12px}
   .contact-grid{grid-template-columns:1fr;margin-bottom:50px}
+  .auth-layout{grid-template-columns:1fr;min-height:0}
+  .auth-art{min-height:350px;background-position:69% center}
+  .auth-panel{padding:32px}
   .about-art{min-height:325px;background-position:80% center}
 }
 @media(max-width:580px){
@@ -408,6 +438,13 @@ html{scroll-padding-top:90px}
   .contact-topic{padding:9px;gap:9px}
   .contact-topic .feature-icon{width:35px;height:35px}
   .contact-topic small{font-size:11px}
+  .auth-layout{padding:4px 0 34px;gap:10px}
+  .auth-art{padding:24px;min-height:330px;border-radius:15px;background-position:70% center}
+  .auth-art h1{font-size:40px;margin:10px 0}
+  .auth-panel{padding:23px;border-radius:15px}
+  .auth-panel h2{margin:22px 0 12px}
+  .account-choice{padding:11px;gap:8px}
+  .account-choice .feature-icon{width:30px;height:30px;font-size:16px}
   .closing-copy{margin:-12px auto 20px;font-size:15px}
 }
 

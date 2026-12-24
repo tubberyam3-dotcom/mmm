@@ -40,6 +40,16 @@ if(contactForm){
  contactForm.addEventListener('submit',e=>{e.preventDefault();if(!contactForm.reportValidity())return;draft.value='Subject: VortaHive — '+topic.value+'\n\n'+message.value.trim();$('#contactResult').hidden=false;$('#copyStatus').textContent='';draft.focus()});
  $('#copyDraft').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(draft.value);$('#copyStatus').textContent='Draft copied to clipboard.'}catch{draft.focus();draft.select();$('#copyStatus').textContent='Select and copy the draft manually.'}})
 }
+const loginBtn=$('#demoLogin');
+if(loginBtn)loginBtn.addEventListener('click',()=>{$('#demoLoginResult').hidden=false;loginBtn.disabled=true;loginBtn.textContent='Demo preview opened'});
+const accountForm=$('#accountForm');
+if(accountForm){
+ const type=new URLSearchParams(location.search).get('type');
+ const data={personal:['Personal account','A concept for an everyday account and spending overview.','personal.html'],business:['Business account','A dedicated concept for business finances and cash-flow visibility.','business.html'],savings:['Savings account','A concept for saving toward personal goals.','savings.html']};
+ if(Object.hasOwn(data,type))accountForm.querySelector('input[value="'+type+'"]').checked=true;
+ accountForm.addEventListener('submit',e=>{e.preventDefault();const choice=new FormData(accountForm).get('account');if(!data[choice])return;const [title,desc,url]=data[choice];$('#accountTitle').textContent=title;$('#accountDesc').textContent=desc;$('#accountLink').href=url;$('#accountResult').hidden=false;$('#accountResult').scrollIntoView({behavior:motion.matches?'auto':'smooth',block:'nearest'})});
+ accountForm.addEventListener('change',()=>{$('#accountResult').hidden=true})
+}
 if($('#year'))$('#year').textContent=new Date().getFullYear();
 
 const trustMarquee=$('#trustMarquee');
