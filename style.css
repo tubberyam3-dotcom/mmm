@@ -290,6 +290,13 @@ html{scroll-padding-top:90px}
 .inner-page .closing h2{font-size:clamp(40px,5.5vw,71px);line-height:1.07}
 .inner-page .faq{margin-top:5px}
 .inner-page .savings{margin-top:13px}
+.goal-board{padding:24px}
+.goal-row{display:grid;grid-template-columns:45px 1fr 40px;align-items:center;gap:12px;background:#242423;border:1px solid #3a3936;border-radius:10px;padding:13px;margin-top:10px}
+.goal-icon{width:41px;height:41px;background:#3a342a;border:1px solid #5e4d31;border-radius:10px;color:#e9bd75;display:grid;place-items:center;font-size:23px}
+.goal-row b{display:block;font-size:14px;font-weight:620}
+.goal-row small{color:#aaa7a0;font-size:11px}
+.goal-row .meter{height:7px;margin-top:7px}
+.goal-row>strong{font-size:13px;color:#edc77c;text-align:right}
 @media(max-width:1100px){
   .desktop-nav,.login,.nav-cta{display:none!important}
   .menu-btn{display:flex}
@@ -334,6 +341,9 @@ html{scroll-padding-top:90px}
   .page-split{gap:10px;margin-bottom:40px}
   .split-copy,.stat-panel,.control-panel{padding:23px;border-radius:14px}
   .stat-panel{min-height:220px}
+  .goal-row{grid-template-columns:36px 1fr 32px;gap:9px;padding:12px 9px}
+  .goal-icon{width:33px;height:33px}
+  .goal-row b{font-size:13px}
   .closing-copy{margin:-12px auto 20px;font-size:15px}
 }
 
