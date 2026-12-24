@@ -319,6 +319,9 @@ html{scroll-padding-top:90px}
 .toggle-row input:checked+.switch{background:#dca94e;border-color:#e0b66e}
 .toggle-row input:checked+.switch:before{transform:translateX(18px);background:#282116}
 .toggle-row input:focus-visible+.switch{outline:2px solid var(--gold);outline-offset:3px}
+.about-art{width:100%;min-height:390px;background:#252526 url('hive-hero.png') 87% center/cover no-repeat;border-radius:17px;border:1px solid #454543}
+.about-page .page-split{margin-top:14px;margin-bottom:0}
+.about-page .feature-section{padding-top:55px}
 @media(max-width:1100px){
   .desktop-nav,.login,.nav-cta{display:none!important}
   .menu-btn{display:flex}
@@ -339,6 +342,7 @@ html{scroll-padding-top:90px}
   .feature-card{min-height:190px;padding:22px}
   .page-split{grid-template-columns:1fr;margin-bottom:50px}
   .inner-page .savings{margin-top:12px}
+  .about-art{min-height:325px;background-position:80% center}
 }
 @media(max-width:580px){
   .nav-shell{height:64px}
@@ -370,6 +374,7 @@ html{scroll-padding-top:90px}
   .card-view .front-card{padding:5% 4% 2%}
   .card-view .card-variant{bottom:13px}
   .card-view .mock-card{width:66%}
+  .about-art{min-height:255px;border-radius:13px}
   .closing-copy{margin:-12px auto 20px;font-size:15px}
 }
 
